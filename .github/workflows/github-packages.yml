@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Download published npm releases
@@ -26,7 +26,7 @@ jobs:
             mkdir -p "packs/$tag"
             npm pack "@bixbd/utils-mcp@$tag" --registry=https://registry.npmjs.org --ignore-scripts --pack-destination "packs/$tag"
           done
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           registry-url: https://npm.pkg.github.com
